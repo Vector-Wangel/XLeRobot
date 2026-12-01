@@ -707,20 +707,35 @@ html[lang^="zh"] .bd-article {
 .xl-cta a:first-child:hover {
   background: var(--xl-accent-hover);
 }
-/* The second link is a quieter button; the links after it stay plain. */
-.xl-cta a:nth-child(2) {
+/* The second link and the kit link are quieter buttons; the other links stay plain. */
+.xl-cta a:nth-child(2),
+.xl-cta a.xl-buy {
   padding: 9px 21px;
   border: 1px solid currentColor;
   border-radius: 980px;
   transition: background 0.2s, border-color 0.2s, color 0.2s;
 }
-.xl-cta a:nth-child(2)::after {
+.xl-cta a:nth-child(2)::after,
+.xl-cta a.xl-buy::after {
   content: "";
 }
-.xl-cta a:nth-child(2):hover {
+.xl-cta a:nth-child(2):hover,
+.xl-cta a.xl-buy:hover {
   background: var(--xl-accent);
   border-color: var(--xl-accent);
   color: #fff !important;
+}
+/* The kit link has two lines: the price, then the shop in smaller type. */
+.xl-cta a.xl-buy {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 5px 21px 6px;
+  line-height: 1.25;
+}
+.xl-cta a.xl-buy small {
+  font-size: 0.8125rem;
+  opacity: 0.8;
 }
 .xl-badges p {
   display: flex;

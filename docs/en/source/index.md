@@ -10,7 +10,7 @@ Bring Embodied AI to Every Developer Around the World!
 :::
 
 :::{container} xl-cta
-[Get started](hardware/index.md) [Try the simulator](simulation/index.md) <a href="#film">Watch the film</a> [View on GitHub](https://github.com/Vector-Wangel/XLeRobot)
+[Get started](hardware/index.md) [Try the simulator](simulation/index.md) <a class="xl-buy" href="https://shop.wowrobo.com/products/xlerobot-dual-arm-mobile-household-robot-kit?variant=47297659961561">Buy the Kit for 579$<small>on Wowrobo</small></a> <a href="#film">Watch the film</a> [View on GitHub](https://github.com/Vector-Wangel/XLeRobot)
 :::
 
 :::{container} xl-badges
