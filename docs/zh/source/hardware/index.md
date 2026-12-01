@@ -1,5 +1,11 @@
 # 硬件
 
+:::{admonition} 购买套件
+:class: tip
+
+XLeRobot 开发者组装套件可以直接购买：全球 [Wowrobo **579$**](https://shop.wowrobo.com/products/xlerobot-dual-arm-mobile-household-robot-kit?variant=47297659961561)，中国 [淘宝 **3699￥**](https://e.tb.cn/h.SZFbBgZABZ8zRPe?tk=ba514rTBRjQ)。套件不含电池和宜家推车，仅面向开发者：购买前请先查看本文档中的代码和教程。
+:::
+
 ## 总成本
 
 > 成本不包括3D打印、工具、运输和税费。

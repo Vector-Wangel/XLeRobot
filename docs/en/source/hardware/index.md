@@ -1,5 +1,11 @@
 # Hardware
 
+:::{admonition} Buy the kit
+:class: tip
+
+The XLeRobot developer assembly kit is **579$** on [Wowrobo](https://shop.wowrobo.com/products/xlerobot-dual-arm-mobile-household-robot-kit?variant=47297659961561). It does not include the battery or the IKEA cart. The kit is for developers: check the code and tutorials in this documentation before you buy.
+:::
+
 ## Total Cost
 
 > Cost excludes 3D printing, tools, shipping, and taxes.
