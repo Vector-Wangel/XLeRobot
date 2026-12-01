@@ -1,3 +1,4 @@
+import hashlib
 import os
 import sys
 
@@ -132,12 +133,25 @@ html_context = {
     "doc_path": "docs/zh/source",
     "default_mode": "light",
 }
-html_css_files = [
-    "css/xl-theme.css",
-    "css/community-usecases.css",
-]
 html_static_path = ["_static", "../../_shared/static", "../../community_usecases/static"]
-html_js_files = [("js/xl.js", {"defer": "defer"}), "js/community-usecases.js"]
+
+
+def _versioned(name):
+    """A static file's path with a hash of its contents, so browsers fetch the file again once it changes.
+
+    Read the Docs lets browsers keep static files for 30 minutes: without this, a new page could be shown
+    with the old stylesheet.
+    """
+    for folder in reversed(html_static_path):  # a later folder's file wins, as in Sphinx
+        path = os.path.join(os.path.dirname(os.path.abspath(__file__)), folder, name)
+        if os.path.isfile(path):
+            with open(path, "rb") as f:
+                return f"{name}?v={hashlib.sha1(f.read()).hexdigest()[:10]}"
+    return name
+
+
+html_css_files = [_versioned("css/xl-theme.css"), _versioned("css/community-usecases.css")]
+html_js_files = [(_versioned("js/xl.js"), {"defer": "defer"}), _versioned("js/community-usecases.js")]
 
 ### Autodoc configurations ###
 autodoc_typehints = "signature"

@@ -678,64 +678,53 @@ html[lang^="zh"] .bd-article {
   margin: 0 auto 28px;
   max-width: 640px;
 }
+/* Every link is a button, filled and outlined in turn; buttons in one row share the tallest one's height. */
 .xl-cta p {
   display: flex;
   justify-content: center;
-  align-items: center;
+  align-items: stretch;
   flex-wrap: wrap;
-  gap: 14px 28px;
+  gap: 14px;
   margin: 0 0 24px;
   font-size: 1.0625rem;
 }
 .xl-cta a {
-  color: var(--xl-link) !important;
-  text-decoration: none !important;
-}
-.xl-cta a::after {
-  content: " ›";
-}
-.xl-cta a:first-child {
-  background: var(--xl-accent);
-  color: #fff !important;
-  padding: 10px 22px;
-  border-radius: 980px;
-  transition: background 0.2s;
-}
-.xl-cta a:first-child::after {
-  content: "";
-}
-.xl-cta a:first-child:hover {
-  background: var(--xl-accent-hover);
-}
-/* The second link and the kit link are quieter buttons; the other links stay plain. */
-.xl-cta a:nth-child(2),
-.xl-cta a.xl-buy {
-  padding: 9px 21px;
-  border: 1px solid currentColor;
-  border-radius: 980px;
-  transition: background 0.2s, border-color 0.2s, color 0.2s;
-}
-.xl-cta a:nth-child(2)::after,
-.xl-cta a.xl-buy::after {
-  content: "";
-}
-.xl-cta a:nth-child(2):hover,
-.xl-cta a.xl-buy:hover {
-  background: var(--xl-accent);
-  border-color: var(--xl-accent);
-  color: #fff !important;
-}
-/* The kit link has two lines: the price, then the shop in smaller type. */
-.xl-cta a.xl-buy {
   display: inline-flex;
   flex-direction: column;
+  justify-content: center;
   align-items: center;
-  padding: 5px 21px 6px;
+  padding: 9px 21px;
+  border: 1px solid var(--xl-accent);
+  border-radius: 980px;
   line-height: 1.25;
+  text-decoration: none !important;
+  transition: background 0.2s, border-color 0.2s, color 0.2s;
 }
-.xl-cta a.xl-buy small {
+.xl-cta a:nth-child(odd) {
+  background: var(--xl-accent);
+  color: #fff !important;
+}
+.xl-cta a:nth-child(odd):hover {
+  background: var(--xl-accent-hover);
+  border-color: var(--xl-accent-hover);
+}
+.xl-cta a:nth-child(even) {
+  background: transparent;
+  color: var(--xl-link) !important;
+}
+.xl-cta a:nth-child(even):hover {
+  background: var(--xl-accent);
+  color: #fff !important;
+}
+/* The kit button has two lines, the shop in smaller type under the price, and less padding: the row
+   stretches to its height. */
+.xl-cta a.xl-buy {
+  padding-top: 5px;
+  padding-bottom: 6px;
+}
+.xl-cta a small {
   font-size: 0.8125rem;
-  opacity: 0.8;
+  opacity: 0.85;
 }
 .xl-badges p {
   display: flex;
