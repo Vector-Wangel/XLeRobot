@@ -13,7 +13,7 @@ if str(CURRENT_DIR) not in sys.path:
     sys.path.insert(0, str(CURRENT_DIR))
 
 # Import the XLeRobot agents to register them (MUST be before other ManiSkill imports)
-from agents.xlerobot import xlerobot_single
+from agents.xlerobot import xlerobot
 
 # Now import other modules
 import signal
@@ -149,14 +149,14 @@ class XLeRobotSimHost:
 
             env_kwargs = dict(
                 obs_mode="state",
-                control_mode="pd_joint_delta_pos",
+                control_mode="pd_joint_delta_pos_dual_arm",
                 render_mode="human",
-                robot_uids="xlerobot_single",
+                robot_uids="xlerobot",
                 num_envs=1,
                 sim_backend="auto",
             )
 
-            self.env = gym.make("PushCube-v1", **env_kwargs)
+            self.env = gym.make("ReplicaCAD_SceneManipulation-v1", **env_kwargs)
             self.obs, _ = self.env.reset(seed=2022, options=dict(reconfigure=True))
 
             # Get robot instance
