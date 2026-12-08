@@ -132,7 +132,7 @@ python -m mani_skill.examples.demo_ctrl_action_ee_keyboard -e "ReplicaCAD_SceneM
 Single-arm version:
 
 ```
-python -m mani_skill.examples.demo_ctrl_action_ee_keyboard_single -e "ReplicaCAD_SceneManipulation-v1" -r "xlerobot_single"  --render-mode="human" --shader="default" -c "pd_joint_delta_pos"
+python -m mani_skill.examples.demo_ctrl_action_ee_keyboard_single -e "ReplicaCAD_SceneManipulation-v1" -r "xlerobot"  --render-mode="human" --shader="default" -c "pd_joint_delta_pos"
 ```
 
 With Camera Visualization via Rerun:
