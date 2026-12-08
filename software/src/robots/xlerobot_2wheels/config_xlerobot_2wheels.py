@@ -60,6 +60,12 @@ class XLerobot2WheelsConfig(RobotConfig):
     # motor names (e.g. "left_arm_shoulder_pan") to the max_relative_target value for that motor.
     max_relative_target: float | dict[str, float] | None = None
 
+    # Extra attempts when a `sync_read` of the motors fails. Feetech buses occasionally drop or corrupt a
+    # status packet ("There is no status packet!"), especially when several joints move at once, which
+    # would otherwise stop teleoperation or recording. Retries only happen after a failed read, so normal
+    # reads cost the same. LeRobot's LeKiwi and SO follower use the same setting.
+    num_read_retries: int = 2
+
     cameras: dict[str, CameraConfig] = field(default_factory=xlerobot_2wheels_cameras_config)
 
     # Set to `True` for backward compatibility with previous policies/dataset
